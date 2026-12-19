@@ -1,0 +1,22 @@
+{
+  "algorithm": "Genetic Algorithm",
+  "configuration": {
+    "population_size": 50,
+    "generations": 200,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.15,
+    "elite_size": 2,
+    "tournament_size": 3
+  },
+  "total_runs": 10,
+  "successful_runs": 10,
+  "success_rate": 100.0,
+  "best_minutes": 125.0,
+  "average_minutes": 125.2,
+  "worst_minutes": 126.0,
+  "std_minutes": 0.4,
+  "known_optimum_minutes": 125.0,
+  "runs_reaching_optimum": 8,
+  "average_execution_time": 0.18920922999986942,
+  "average_evaluations": 75.2
+}
