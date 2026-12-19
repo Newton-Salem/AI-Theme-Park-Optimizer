@@ -1,5 +1,5 @@
 """
-Shortest-path tables for the park graph (NEW in Phase II).
+Shortest-path tables for the park graph .
 
 Two things are precomputed once, at import time (the graph has only 10 nodes):
 

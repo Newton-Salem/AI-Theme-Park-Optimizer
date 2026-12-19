@@ -1,5 +1,5 @@
 """
-Minimax bonus - the "Park Disruption Game" (NEW in Phase II).
+Minimax bonus - the "Park Disruption Game" .
 
 A genuine two-player, zero-sum, turn-based game played on the SAME park graph,
 the SAME actions and the SAME step costs as the Phase I model.

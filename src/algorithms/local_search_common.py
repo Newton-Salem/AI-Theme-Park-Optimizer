@@ -1,5 +1,5 @@
 """
-SHARED local-search model (NEW in Phase II) - one candidate representation,
+SHARED local-search model - one candidate representation,
 one objective and one neighbourhood for Hill Climbing, Simulated Annealing and
 the Genetic Algorithm, so the three methods are compared fairly.
 
