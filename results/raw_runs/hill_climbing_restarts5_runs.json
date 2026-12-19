@@ -1,0 +1,2071 @@
+[
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 9,
+  "evaluations": 381,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.0004132000030949712,
+  "seed": 1,
+  "history": [
+   1193.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1193.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1145.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1193.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1172.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1192.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1195.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 9,
+  "evaluations": 381,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.0003929999948013574,
+  "seed": 2,
+  "history": [
+   1220.0,
+   1149.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1220.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1211.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1155.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1189.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1150.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 7,
+  "evaluations": 331,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00037140000495128334,
+  "seed": 3,
+  "history": [
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 125.0,
+    "end_objective": 125.0,
+    "steps": 0,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1155.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1192.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1191.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1212.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 133.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 11,
+  "evaluations": 431,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00043440001900307834,
+  "seed": 4,
+  "history": [
+   1191.0,
+   1147.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1212.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1172.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1196.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1197.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1190.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 10,
+  "evaluations": 406,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00043069999082945287,
+  "seed": 5,
+  "history": [
+   1171.0,
+   126.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1171.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1195.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1173.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1190.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1146.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1166.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 9,
+  "evaluations": 381,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00039469997864216566,
+  "seed": 6,
+  "history": [
+   1191.0,
+   126.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1220.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1237.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1211.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1196.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 12,
+  "evaluations": 456,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.0004700999998021871,
+  "seed": 7,
+  "history": [
+   1219.0,
+   1151.0,
+   126.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1219.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1195.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1146.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1173.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1178.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1190.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 11,
+  "evaluations": 431,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00043200000072829425,
+  "seed": 8,
+  "history": [
+   1211.0,
+   1147.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1211.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1191.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1149.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1145.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1190.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1234.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 11,
+  "evaluations": 431,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.000448200007667765,
+  "seed": 9,
+  "history": [
+   1211.0,
+   1148.0,
+   133.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1211.0,
+    "end_objective": 125.0,
+    "steps": 3,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1210.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1195.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1211.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1212.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1178.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ },
+ {
+  "algorithm": "Hill Climbing",
+  "success": true,
+  "solution": [
+   "RollerCoaster",
+   "BumperCars",
+   "HauntedHouse",
+   "WaterRide",
+   "FerrisWheel"
+  ],
+  "path": [
+   [
+    "Entrance",
+    0,
+    0
+   ],
+   [
+    "RollerCoaster",
+    0,
+    1
+   ],
+   [
+    "RollerCoaster",
+    1,
+    3
+   ],
+   [
+    "BumperCars",
+    1,
+    4
+   ],
+   [
+    "BumperCars",
+    5,
+    5
+   ],
+   [
+    "HauntedHouse",
+    5,
+    6
+   ],
+   [
+    "HauntedHouse",
+    13,
+    7
+   ],
+   [
+    "WaterRide",
+    13,
+    8
+   ],
+   [
+    "WaterRide",
+    29,
+    10
+   ],
+   [
+    "FerrisWheel",
+    29,
+    11
+   ],
+   [
+    "FerrisWheel",
+    31,
+    12
+   ],
+   [
+    "FoodCourt",
+    31,
+    13
+   ],
+   [
+    "Exit",
+    31,
+    14
+   ]
+  ],
+  "actions": [
+   [
+    "MOVE",
+    "RollerCoaster"
+   ],
+   [
+    "VISIT",
+    "RollerCoaster"
+   ],
+   [
+    "MOVE",
+    "BumperCars"
+   ],
+   [
+    "VISIT",
+    "BumperCars"
+   ],
+   [
+    "MOVE",
+    "HauntedHouse"
+   ],
+   [
+    "VISIT",
+    "HauntedHouse"
+   ],
+   [
+    "MOVE",
+    "WaterRide"
+   ],
+   [
+    "VISIT",
+    "WaterRide"
+   ],
+   [
+    "MOVE",
+    "FerrisWheel"
+   ],
+   [
+    "VISIT",
+    "FerrisWheel"
+   ],
+   [
+    "MOVE",
+    "FoodCourt"
+   ],
+   [
+    "MOVE",
+    "Exit"
+   ]
+  ],
+  "path_cost": 14,
+  "path_cost_minutes": 210,
+  "objective_value": 125,
+  "generated": null,
+  "expanded": null,
+  "frontier": null,
+  "iterations": 10,
+  "evaluations": 406,
+  "restarts_used": 5,
+  "execution_time_seconds": 0.00040729998727329075,
+  "seed": 10,
+  "history": [
+   1191.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   126.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0,
+   125.0
+  ],
+  "history_direction": "minimize",
+  "configuration": {
+   "restarts": 5,
+   "max_iterations": 1000,
+   "sideways_moves": 0
+  },
+  "restart_log": [
+   {
+    "restart": 0,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 1,
+    "start_objective": 1196.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 2,
+    "start_objective": 1192.0,
+    "end_objective": 125.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 3,
+    "start_objective": 1195.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 4,
+    "start_objective": 1191.0,
+    "end_objective": 126.0,
+    "steps": 2,
+    "stop_reason": "local_optimum"
+   },
+   {
+    "restart": 5,
+    "start_objective": 1170.0,
+    "end_objective": 125.0,
+    "steps": 1,
+    "stop_reason": "local_optimum"
+   }
+  ]
+ }
+]

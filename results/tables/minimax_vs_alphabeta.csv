@@ -1,0 +1,5 @@
+algorithm,transposition_table,value,nodes,cutoffs,table_hits,seconds
+Minimax,False,-15,1036794,0,0,4.315
+Alpha-Beta,False,-15,20517,4798,0,0.155
+Minimax,True,-15,40833,0,11751,0.225
+Alpha-Beta,True,-15,7372,1573,856,0.061
