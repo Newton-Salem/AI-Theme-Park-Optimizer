@@ -1,0 +1,60 @@
+=== BFS ===
+Path cost: 14 units = 210 min
+ 1. MOVE  RollerCoaster  -> ('RollerCoaster', 0, 1)
+ 2. VISIT RollerCoaster  -> ('RollerCoaster', 1, 3)
+ 3. MOVE  BumperCars     -> ('BumperCars', 1, 4)
+ 4. VISIT BumperCars     -> ('BumperCars', 5, 5)
+ 5. MOVE  HauntedHouse   -> ('HauntedHouse', 5, 6)
+ 6. VISIT HauntedHouse   -> ('HauntedHouse', 13, 7)
+ 7. MOVE  WaterRide      -> ('WaterRide', 13, 8)
+ 8. VISIT WaterRide      -> ('WaterRide', 29, 10)
+ 9. MOVE  FerrisWheel    -> ('FerrisWheel', 29, 11)
+10. VISIT FerrisWheel    -> ('FerrisWheel', 31, 12)
+11. MOVE  WaterRide      -> ('WaterRide', 31, 13)
+12. MOVE  Exit           -> ('Exit', 31, 14)
+
+=== DFS ===
+Path cost: 14 units = 210 min
+ 1. MOVE  FerrisWheel    -> ('FerrisWheel', 0, 1)
+ 2. VISIT FerrisWheel    -> ('FerrisWheel', 2, 2)
+ 3. MOVE  FoodCourt      -> ('FoodCourt', 2, 3)
+ 4. MOVE  BumperCars     -> ('BumperCars', 2, 4)
+ 5. VISIT BumperCars     -> ('BumperCars', 6, 5)
+ 6. MOVE  RollerCoaster  -> ('RollerCoaster', 6, 6)
+ 7. VISIT RollerCoaster  -> ('RollerCoaster', 7, 8)
+ 8. MOVE  HauntedHouse   -> ('HauntedHouse', 7, 9)
+ 9. VISIT HauntedHouse   -> ('HauntedHouse', 15, 10)
+10. MOVE  WaterRide      -> ('WaterRide', 15, 11)
+11. VISIT WaterRide      -> ('WaterRide', 31, 13)
+12. MOVE  Exit           -> ('Exit', 31, 14)
+
+=== UCS ===
+Path cost: 14 units = 210 min
+ 1. MOVE  FerrisWheel    -> ('FerrisWheel', 0, 1)
+ 2. VISIT FerrisWheel    -> ('FerrisWheel', 2, 2)
+ 3. MOVE  FoodCourt      -> ('FoodCourt', 2, 3)
+ 4. MOVE  BumperCars     -> ('BumperCars', 2, 4)
+ 5. VISIT BumperCars     -> ('BumperCars', 6, 5)
+ 6. MOVE  RollerCoaster  -> ('RollerCoaster', 6, 6)
+ 7. VISIT RollerCoaster  -> ('RollerCoaster', 7, 8)
+ 8. MOVE  HauntedHouse   -> ('HauntedHouse', 7, 9)
+ 9. VISIT HauntedHouse   -> ('HauntedHouse', 15, 10)
+10. MOVE  WaterRide      -> ('WaterRide', 15, 11)
+11. VISIT WaterRide      -> ('WaterRide', 31, 13)
+12. MOVE  Exit           -> ('Exit', 31, 14)
+
+=== IDS ===
+Path cost: 14 units = 210 min
+ 1. MOVE  RollerCoaster  -> ('RollerCoaster', 0, 1)
+ 2. VISIT RollerCoaster  -> ('RollerCoaster', 1, 3)
+ 3. MOVE  BumperCars     -> ('BumperCars', 1, 4)
+ 4. VISIT BumperCars     -> ('BumperCars', 5, 5)
+ 5. MOVE  HauntedHouse   -> ('HauntedHouse', 5, 6)
+ 6. VISIT HauntedHouse   -> ('HauntedHouse', 13, 7)
+ 7. MOVE  WaterRide      -> ('WaterRide', 13, 8)
+ 8. VISIT WaterRide      -> ('WaterRide', 29, 10)
+ 9. MOVE  FerrisWheel    -> ('FerrisWheel', 29, 11)
+10. VISIT FerrisWheel    -> ('FerrisWheel', 31, 12)
+11. MOVE  WaterRide      -> ('WaterRide', 31, 13)
+12. MOVE  Exit           -> ('Exit', 31, 14)
+
