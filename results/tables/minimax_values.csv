@@ -1,0 +1,4 @@
+closures_MIN_may_use,game_value_units,trip_minutes,within_phase1_budget_14_units,meaning_for_visitor_under_original_budget
+0,-14,210,True,guaranteed
+1,-15,225,False,adversary can force failure
+2,-17,255,False,adversary can force failure

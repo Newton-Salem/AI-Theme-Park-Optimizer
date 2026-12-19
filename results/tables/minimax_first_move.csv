@@ -1,0 +1,4 @@
+closures,value_of_each_first_move,best_first_moves
+0,MOVE RollerCoaster=-14; MOVE FerrisWheel=-14; MOVE GiftShop=-15,MOVE RollerCoaster; MOVE FerrisWheel
+1,MOVE RollerCoaster=-15; MOVE FerrisWheel=-16; MOVE GiftShop=-17,MOVE RollerCoaster
+2,MOVE RollerCoaster=-17; MOVE FerrisWheel=-17; MOVE GiftShop=-18,MOVE RollerCoaster; MOVE FerrisWheel

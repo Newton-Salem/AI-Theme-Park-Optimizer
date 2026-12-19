@@ -1,0 +1,6 @@
+metric,value
+theoretical_states,4800
+reachable_states,2289
+goal_states,1
+cost_of_every_goal_units,14
+time_budget_units,14
