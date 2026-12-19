@@ -1,13 +1,13 @@
 import heapq
 import itertools
 import time
-from src.environment import INITIAL_STATE, is_goal, get_successors
+from src.environment.environment import INITIAL_STATE, is_goal, get_successors
 
 def greedy_best_first_search(heuristic, initial_state=INITIAL_STATE):
-    started = time.perf_counter()
+    start_time = time.perf_counter()
 
-    sequence = itertools.count()
-    frontier = [(heuristic(initial_state), next(sequence), initial_state)]
+    counter = itertools.count()
+    frontier = [(heuristic(initial_state), next(counter), initial_state)]
 
     parent = {initial_state: None}
     visited = set()
@@ -25,37 +25,43 @@ def greedy_best_first_search(heuristic, initial_state=INITIAL_STATE):
         visited.add(state)
 
         if is_goal(state):
-            return _build_result(
-                state, parent, nodes_generated, nodes_expanded,
-                max_frontier_size, time.perf_counter() - started,
+            return build_result(
+                state,
+                parent,
+                nodes_generated,
+                nodes_expanded,
+                max_frontier_size,
+                time.perf_counter() - start_time
             )
 
         nodes_expanded += 1
+
         for next_state, action, step_cost in get_successors(state):
-
             if next_state not in visited and next_state not in parent:
-
                 parent[next_state] = (state, action, step_cost)
 
                 heapq.heappush(
                     frontier,
-                    (heuristic(next_state), next(sequence), next_state)
+                    (heuristic(next_state), next(counter), next_state)
                 )
 
                 nodes_generated += 1
 
         max_frontier_size = max(max_frontier_size, len(frontier))
 
-    return _no_solution(
-        nodes_generated, nodes_expanded, max_frontier_size,
-        time.perf_counter() - started,
+    return no_solution(
+        nodes_generated,
+        nodes_expanded,
+        max_frontier_size,
+        time.perf_counter() - start_time
     )
 
 
-def _build_result(goal, parent, generated, expanded, max_frontier, elapsed):
+def build_result(goal, parent, generated, expanded, max_frontier, elapsed):
     path = []
     actions = []
     total_cost = 0
+
     state = goal
 
     while state is not None:
@@ -70,7 +76,6 @@ def _build_result(goal, parent, generated, expanded, max_frontier, elapsed):
 
         actions.append(action)
         total_cost += step_cost
-
         state = previous
 
     path.reverse()
@@ -85,11 +90,11 @@ def _build_result(goal, parent, generated, expanded, max_frontier, elapsed):
         "nodes_generated": generated,
         "nodes_expanded": expanded,
         "max_frontier_size": max_frontier,
-        "execution_time": elapsed,
+        "execution_time": elapsed
     }
 
 
-def _no_solution(generated, expanded, max_frontier, elapsed):
+def no_solution(generated, expanded, max_frontier, elapsed):
     return {
         "algorithm": "Greedy Best-First Search",
         "path": None,
@@ -99,27 +104,42 @@ def _no_solution(generated, expanded, max_frontier, elapsed):
         "nodes_generated": generated,
         "nodes_expanded": expanded,
         "max_frontier_size": max_frontier,
-        "execution_time": elapsed,
+        "execution_time": elapsed
     }
 
 
 def print_result(result):
-    print("Greedy Best-First Search")
+    print("\nGreedy Best-First Search")
 
-    if not result["path"]:
-        print("No valid route exists within the time budget.")
+    if result["path"] is None:
+        print("No valid route found.")
     else:
-        for index, state in enumerate(result["path"]):
-            if index == 0:
-                print(f"Start: {state}")
+        for i, state in enumerate(result["path"]):
+            if i == 0:
+                print("Start:", state)
             else:
-                action = result["actions"][index - 1]
-                print(f"  {action[0]} {action[1]} -> {state}")
+                action = result["actions"][i - 1]
+                print(action[0], action[1], "->", state)
 
-        print(f"Path cost: {result['path_cost']} units")
-        print(f"Estimated trip time: {result['estimated_trip_time_minutes']} minutes")
+        print("Path cost:", result["path_cost"], "units")
+        print("Trip time:", result["estimated_trip_time_minutes"], "minutes")
 
-    print(f"Nodes generated: {result['nodes_generated']}")
-    print(f"Nodes expanded: {result['nodes_expanded']}")
-    print(f"Maximum frontier size: {result['max_frontier_size']}")
-    print(f"Running time: {result['execution_time']:.6f} seconds")
+    print("Nodes generated:", result["nodes_generated"])
+    print("Nodes expanded:", result["nodes_expanded"])
+    print("Maximum frontier size:", result["max_frontier_size"])
+    print("Execution time:", round(result["execution_time"], 6), "seconds")
+
+
+if __name__ == "__main__":
+    from src.heuristics import (
+        h1_service_lower_bound,
+        h2_service_plus_farthest_detour
+    )
+
+    print("Testing H1")
+    result1 = greedy_best_first_search(h1_service_lower_bound)
+    print_result(result1)
+
+    print("\nTesting H2")
+    result2 = greedy_best_first_search(h2_service_plus_farthest_detour)
+    print_result(result2)
