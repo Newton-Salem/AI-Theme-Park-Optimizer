@@ -15,5 +15,10 @@ from .environment import (
     is_goal,
     get_successors,
     get_state_time_minutes,
-    get_attraction_name
+    get_attraction_name,
+    # --- new in Phase II ---
+    get_service_minutes,
+    get_service_units,
+    get_move_minutes,
+    get_move_units,
 )
