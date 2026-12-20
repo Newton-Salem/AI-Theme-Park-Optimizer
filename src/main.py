@@ -68,13 +68,20 @@ def save_solution_paths(results):
 
 
     print("AI THEME PARK OPTIMIZER - PHASE I")
+
     generate_environment_map()
+
     results = run_all()
+
     if not results:
+        print("No algorithm results were generated.")
+        return
 
     process_algorithm_results(results, show=False, draw_map=False)
+
     try:
         print_metrics_comparison(list(results.values()))
     except (ValueError, TypeError, KeyError) as error:
         print("Could not print comparison table:", error)
+
     save_solution_paths(results)
