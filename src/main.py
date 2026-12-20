@@ -58,7 +58,7 @@ def save_solution_paths(results):
                 f.write("No solution found\n\n")
                 continue
             cost = r["path_cost"]
-            f.write(f"Path cost: {cost} units = {cost * TIME_UNIT_MINUTES} min\n")
+            f.write(f"Path cost: {cost} minutes\n")
             actions = r.get("actions") or []
             for i, (state, action) in enumerate(zip(r["path"][1:], actions), 1):
                 f.write(f"{i:>2}. {action[0]:<5} {action[1]:<14} -> {state}\n")

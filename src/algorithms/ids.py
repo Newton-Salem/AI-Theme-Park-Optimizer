@@ -27,7 +27,7 @@ def ids(initial_state=INITIAL_STATE, max_depth=100):
                 "path": list(path),
                 "actions": [action for action, _step_cost in actions],
                 "path_cost": found,
-                "estimated_trip_time_minutes": found * 15,
+                "estimated_trip_time_minutes": found,
                 **metrics,
                 "depth_limit": depth_limit,
                 "execution_time": elapsed,

@@ -115,7 +115,7 @@ def simulated_annealing(
         "solution": list(best),
         "path": decoded["states"],
         "actions": decoded["actions"],
-        "path_cost": decoded["units"],
+        "path_cost": decoded["minutes"],
         "path_cost_minutes": decoded["minutes"],
         "objective_value": best_value,
         "generated": None,
@@ -210,7 +210,7 @@ def print_result(result):
 
     print("Success:", result["success"])
     print("Solution:", result["solution"])
-    print("Path cost:", result["path_cost"], "units")
+    print("Path cost:", result["path_cost"], "minutes")
     print("Trip time:", result["path_cost_minutes"], "minutes")
     print("Objective value:", result["objective_value"])
     print("Iterations:", result["iterations"])

@@ -13,7 +13,7 @@ DECODING (candidate -> real trip)
     the VISIT action. Finally walk the best route to "Exit".
     The decoded trip therefore always uses legal MOVE / VISIT actions and the same
     step costs as Phase I. Every candidate decodes to a legal route; it is VALID
-    only if it also fits the time budget (units <= TIME_LIMIT_UNITS).
+    only if it also fits the time budget (minutes <= TIME_LIMIT_UNITS).
 
 OBJECTIVE (minimise)
     valid   : objective = exact trip minutes (queue + ride + exact walking minutes)
@@ -94,11 +94,11 @@ def build_plan(order):
 def evaluate_candidate(order):
     """Evaluation(valid, units, minutes, objective) of a candidate (tuple)."""
     _, _, units, minutes = build_plan(order)
-    valid = units <= TIME_LIMIT_UNITS
+    valid = minutes <= TIME_LIMIT_UNITS
     if valid:
         objective = float(minutes)
     else:
-        objective = INVALID_BASE + TIME_UNIT_MINUTES * (units - TIME_LIMIT_UNITS) + minutes
+        objective = INVALID_BASE + (minutes - TIME_LIMIT_UNITS) + minutes
     return Evaluation(valid, units, minutes, objective)
 
 

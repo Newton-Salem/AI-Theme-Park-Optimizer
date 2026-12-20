@@ -45,7 +45,7 @@ COLORS = {
 }
 
 METRICS = {
-    "path_cost": "Path cost (15-minute units)",
+    "path_cost": "Path cost (minutes)",
     "estimated_trip_time_minutes": "Estimated trip time (minutes)",
     "nodes_generated": "Nodes generated",
     "nodes_expanded": "Nodes expanded",
@@ -246,7 +246,7 @@ def draw_park_map(save=True, show=True):
         0.5,
         0.02,
         "Edge labels = original walking time in minutes; "
-        "search costs are rounded up separately to 15-minute units.",
+        "search costs are accumulated in exact minutes.",
         transform=ax.transAxes,
         ha="center",
         fontsize=9,
@@ -562,7 +562,7 @@ def draw_action_timeline(
 
     ax.set_xlabel(
         "Charged time per action (minutes, "
-        "rounded up to 15-minute units)"
+        "measured in exact minutes)"
     )
 
     ax.set_title(

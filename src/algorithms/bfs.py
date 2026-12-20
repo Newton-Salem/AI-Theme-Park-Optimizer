@@ -43,7 +43,7 @@ def bfs():
                 "path": path,
                 "actions": actions,
                 "path_cost": path_cost,
-                "estimated_trip_time_minutes": path_cost * 15,
+                "estimated_trip_time_minutes": path_cost,
                 "nodes_generated": nodes_generated,
                 "nodes_expanded": nodes_expanded,
                 "max_frontier_size": max_frontier_size,

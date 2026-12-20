@@ -1,0 +1,12 @@
+﻿algorithm,configuration,category,runs,successful_runs,success_rate,path_cost_minutes,trip_time_minutes,nodes_generated,nodes_expanded,max_frontier_size,execution_time_seconds,memory_usage,optimality,completeness,source
+BFS,Default,Uninformed Search,1,1,1.0,127,127,15496,12535,3063,0.06408229999942705,Not measured,See algorithm properties and assumptions,See algorithm properties and assumptions,algorithm_comparison.csv
+DFS,Default,Uninformed Search,1,1,1.0,210,210,19072,19027,106,0.08547959999850718,Not measured,See algorithm properties and assumptions,See algorithm properties and assumptions,algorithm_comparison.csv
+UCS,Default,Uninformed Search,1,1,1.0,125,125,20910,17649,3261,0.14823649999743793,Not measured,See algorithm properties and assumptions,See algorithm properties and assumptions,algorithm_comparison.csv
+IDS,Default,Uninformed Search,1,1,1.0,127,127,12536,39238,13,0.26684089999616845,Not measured,See algorithm properties and assumptions,See algorithm properties and assumptions,algorithm_comparison.csv
+GREEDY,H1,Informed Search,1,1,1.0,127,127,95,25,70,0.0006505999990622513,Not measured,No general optimality guarantee,Depends on graph and search implementation,phase_ii_performance_summary.csv
+GREEDY,H2,Informed Search,1,1,1.0,137,137,2258,1080,1178,0.022968600002059247,Not measured,No general optimality guarantee,Depends on graph and search implementation,phase_ii_performance_summary.csv
+A*,H1,Informed Search,1,1,1.0,125,125,6603,4123,2493,0.04917159999604337,Not measured,Optimal under suitable admissibility and search conditions,Depends on graph and search implementation,phase_ii_performance_summary.csv
+A*,H2,Informed Search,1,1,1.0,125,125,289,83,206,0.0015439999988302588,Not measured,Optimal under suitable admissibility and search conditions,Depends on graph and search implementation,phase_ii_performance_summary.csv
+HILL CLIMBING,Repeated stochastic experiments,Local Search,10,10,1.0,125.4,125.4,Not recorded,Not recorded,Not applicable,0.0003755000012461096,Not measured,No general guarantee,No general guarantee,phase_ii_performance_summary.csv
+SIMULATED ANNEALING,Repeated stochastic experiments,Local Search,10,10,1.0,125.1,125.1,Not recorded,Not recorded,Not applicable,0.0056856399991374925,Not measured,No general guarantee,No general guarantee,phase_ii_performance_summary.csv
+GENETIC ALGORITHM,Repeated stochastic experiments,Local Search,10,10,1.0,125.5,125.5,Not recorded,Not recorded,Not applicable,0.11083319999888772,Not measured,No general guarantee,No general guarantee,phase_ii_performance_summary.csv

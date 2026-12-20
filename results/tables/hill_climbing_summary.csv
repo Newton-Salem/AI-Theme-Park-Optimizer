@@ -1,3 +1,3 @@
-variant,n_runs,success_rate,best_min,mean_min,worst_min,std_min,known_optimum_min,runs_reaching_optimum,mean_units,mean_evaluations,mean_iterations,mean_time_seconds
-hill_climbing,10,1.0,125,125.600,126,0.490,125.0,4,14,63.5,1.50,0.000088
-hill_climbing_restarts5,10,1.0,125,125.000,125,0.000,125.0,10,14,403.5,9.90,0.000419
+variant,n_runs,success_rate,best_minutes,mean_minutes,worst_minutes,std_minutes,known_optimum_minutes,runs_reaching_optimum,mean_trip_minutes,mean_evaluations,mean_iterations,mean_time_seconds
+hill_climbing,10,1.0,125.0,125.400,126.0,0.490,125.0,6,125.400,68.5,1.70,0.000110
+hill_climbing_restarts5,10,1.0,125.0,125.000,125.0,0.000,125.0,10,125.000,436.0,11.20,0.000664

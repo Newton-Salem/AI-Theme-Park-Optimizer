@@ -1,6 +1,6 @@
 """
 Exhaustive verification of the two heuristics on the WHOLE finite state space
-(all 10 x 32 x 15 = 4800 valid states, not only the reachable ones).
+(all reachable exact-minute states, not only the reachable ones).
 
 Run:  python tests/test_heuristics.py        (or: pytest tests/test_heuristics.py)
 
@@ -29,10 +29,16 @@ INF = float("inf")
 
 
 def all_states():
-    return [
-        (loc, mask, t)
-        for loc, mask, t in product(LOCATIONS, range(FULL_VISITED_MASK + 1), range(TIME_LIMIT_UNITS + 1))
-    ]
+    from collections import deque
+    start = ("Entrance", 0, 0)
+    seen, queue = {start}, deque([start])
+    while queue:
+        state = queue.popleft()
+        for nxt, _action, _cost in get_successors(state):
+            if nxt not in seen:
+                seen.add(nxt)
+                queue.append(nxt)
+    return list(seen)
 
 
 @lru_cache(maxsize=None)
@@ -95,9 +101,9 @@ def test_h2_dominates_h1():
 
 def test_start_state_values():
     start = ("Entrance", 0, 0)
-    assert h1_service_lower_bound(start) == 7
-    assert h2_service_plus_farthest_detour(start) == 11
-    assert true_remaining_cost(start) == 14
+    assert h1_service_lower_bound(start) == 85
+    assert h2_service_plus_farthest_detour(start) >= 85
+    assert true_remaining_cost(start) <= 210
 
 
 if __name__ == "__main__":

@@ -10,6 +10,11 @@ from src.environment.environment import (
     is_goal,
 )
 
+from src.algorithms.local_search_common import (
+    evaluate_candidate,
+    decode_candidate,
+)
+
 from src.visualization.visualization import (
     draw_park_map,
     draw_detailed_path,
@@ -112,12 +117,28 @@ def _validate_declared_algorithm(name, raw_result):
 
     declared_name = raw_result.get("algorithm")
 
-    if declared_name is not None:
-        if str(declared_name).strip().upper() != name.upper():
-            raise ValueError(
-                f"{name}: Algorithm name mismatch "
-                f"(received {declared_name})"
-            )
+    if declared_name is None:
+        return
+
+    aliases = {
+        "GREEDY": {
+            "GREEDY",
+            "GREEDY BEST-FIRST SEARCH",
+        },
+    }
+
+    expected_names = aliases.get(
+        name.upper(),
+        {name.upper()},
+    )
+
+    actual_name = str(declared_name).strip().upper()
+
+    if actual_name not in expected_names:
+        raise ValueError(
+            f"{name}: Algorithm name mismatch "
+            f"(received {declared_name})"
+        )
 
 
 # ============================================================
@@ -537,6 +558,30 @@ def prepare_local_search_run(
                 f"{algorithm}: best_cost does not match best_solution"
             )
 
+    # The local-search solution is a permutation of attractions.
+    # Recalculate exact duration from the shared objective model.
+    # Do not use get_state_time_minutes() for local-search trip duration.
+    candidate = raw_result.get("solution")
+
+    if candidate is not None:
+        candidate = tuple(candidate)
+
+        decoded = decode_candidate(candidate)
+        evaluation = evaluate_candidate(candidate)
+
+        if solution:
+            decoded_path = [
+                tuple(state) for state in decoded["states"]
+            ]
+
+            if decoded_path != result["best_solution"]:
+                raise ValueError(
+                    f"{algorithm}: Candidate and best_solution path mismatch"
+                )
+
+        result["path_cost_minutes"] = decoded["minutes"]
+        result["objective_value"] = evaluation.objective
+
     if result["status"] == "SUCCESS":
         if result["best_cost"] is None:
             raise ValueError(
@@ -548,8 +593,15 @@ def prepare_local_search_run(
                 f"{algorithm}: Successful run has no best_solution"
             )
 
+        if result["path_cost_minutes"] is None:
+            raise ValueError(
+                f"{algorithm}: Successful run has no exact trip duration"
+            )
+
     for key in (
         "best_cost",
+        "path_cost_minutes",
+        "objective_value",
         "iterations",
         "execution_time",
     ):
@@ -625,15 +677,17 @@ def process_local_search_results(
         processed_runs[algorithm] = normalized_runs
         summaries[algorithm] = summary
 
-        stats = summary["best_cost_stats"]
+        cost_stats = summary["best_cost_stats"]
+        trip_stats = summary["path_cost_minutes_stats"]
 
         print(
             f"{algorithm}: "
             f"Runs={summary['total_runs']} | "
             f"Successful={summary['successful_runs']} | "
             f"Success Rate={summary['success_rate']:.1%} | "
-            f"Mean Best Cost={stats['mean']} | "
-            f"Best Cost={stats['min']}"
+            f"Mean Best Cost={cost_stats['mean']} | "
+            f"Mean Trip Duration={trip_stats['mean']} minutes | "
+            f"Best Cost={cost_stats['min']}"
         )
 
     return {

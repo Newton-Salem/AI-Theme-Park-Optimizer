@@ -80,13 +80,11 @@ def normalize_graph_result(result: dict) -> dict:
     for key in GRAPH_SEARCH_METRICS:
         normalized[key] = _number_or_none(result.get(key))
 
-    # Preserve the original 15-minute-unit cost convention.
+    # Path costs are exact minutes in the unified model.
     if normalized["estimated_trip_time_minutes"] is None:
         path_cost = normalized["path_cost"]
         if path_cost is not None:
-            normalized["estimated_trip_time_minutes"] = (
-                path_cost * 15
-            )
+            normalized["estimated_trip_time_minutes"] = path_cost
 
     return normalized
 
@@ -95,43 +93,88 @@ def normalize_local_run(result: dict) -> dict:
     """
     Normalize one independent local-search run.
 
-    `convergence_history` should contain the best-so-far cost at each
-    iteration/generation, not merely the current candidate's cost.
+    Supports the shared schema and raw Hill Climbing / Simulated Annealing
+    outputs. The path cost is kept in exact minutes; convergence history
+    retains the algorithm's best-so-far objective values.
     """
     if not isinstance(result, dict):
         raise TypeError("Local-search result must be a dictionary.")
 
-    history = result.get("convergence_history") or []
+    history = result.get("convergence_history")
+
+    if history is None:
+        history = result.get("history")
+
+    if history is None:
+        history = []
 
     if not isinstance(history, (list, tuple)):
-        raise TypeError("convergence_history must be a list or tuple.")
+        raise TypeError(
+            "convergence_history/history must be a list or tuple."
+        )
 
     clean_history = [
-        value for value in (_number_or_none(x) for x in history)
+        value
+        for value in (_number_or_none(item) for item in history)
         if value is not None
     ]
 
-    best_cost = _number_or_none(result.get("best_cost"))
+    best_cost = result.get("best_cost")
 
-    # Use the final best-so-far value only when best_cost was not supplied.
-    if best_cost is None and clean_history:
+    if best_cost is None:
+        best_cost = result.get("path_cost")
+
+    best_cost = _number_or_none(best_cost)
+
+    # Backward compatibility for older normalized records.
+    if best_cost is None and clean_history and not result.get("path"):
         best_cost = clean_history[-1]
 
     iterations = _number_or_none(result.get("iterations"))
+
     if iterations is None:
         iterations = len(clean_history)
+
+    # Explicit status takes priority over the raw success field.
+    if result.get("status") is not None:
+        status = _normalize_status(result)
+    elif "success" in result:
+        status = (
+            "SUCCESS"
+            if result["success"] is True
+            else "NO_SOLUTION"
+        )
+    else:
+        status = _normalize_status(result)
+
+    best_solution = result.get("best_solution")
+
+    if best_solution is None:
+        best_solution = result.get("path")
+
+    if best_solution is None:
+        best_solution = []
+
+    execution_time = result.get("execution_time")
+
+    if execution_time is None:
+        execution_time = result.get("execution_time_seconds")
 
     return {
         "algorithm": str(result.get("algorithm", "UNKNOWN")),
         "seed": result.get("seed"),
-        "status": _normalize_status(result),
-        "best_solution": result.get("best_solution") or [],
+        "status": status,
+        "best_solution": best_solution,
         "best_cost": best_cost,
+        "path_cost_minutes": _number_or_none(
+            result.get("path_cost_minutes")
+        ),
+        "objective_value": _number_or_none(
+            result.get("objective_value")
+        ),
         "convergence_history": clean_history,
         "iterations": iterations,
-        "execution_time": _number_or_none(
-            result.get("execution_time")
-        ),
+        "execution_time": _number_or_none(execution_time),
     }
 
 
@@ -170,11 +213,25 @@ def aggregate_local_runs(
     ]
 
     costs = [run["best_cost"] for run in successful]
+
+    trip_minutes = [
+        run["path_cost_minutes"]
+        for run in successful
+        if run["path_cost_minutes"] is not None
+    ]
+
+    objective_values = [
+        run["objective_value"]
+        for run in successful
+        if run["objective_value"] is not None
+    ]
+
     times = [
         run["execution_time"]
         for run in normalized_runs
         if run["execution_time"] is not None
     ]
+
     iteration_counts = [
         run["iterations"]
         for run in normalized_runs
@@ -194,15 +251,16 @@ def aggregate_local_runs(
         return {
             "mean": statistics.mean(values),
             "median": statistics.median(values),
-            # Population standard deviation describes this collected set
-            # of runs; use 0.0 for a single run.
             "std": statistics.pstdev(values),
             "min": min(values),
             "max": max(values),
         }
 
-    best_run = min(successful, key=lambda run: run["best_cost"]) \
-        if successful else None
+    best_run = (
+        min(successful, key=lambda run: run["best_cost"])
+        if successful
+        else None
+    )
 
     return {
         "algorithm": algorithm,
@@ -212,6 +270,8 @@ def aggregate_local_runs(
         "failed_runs": len(normalized_runs) - len(successful),
         "success_rate": len(successful) / len(normalized_runs),
         "best_cost_stats": describe(costs),
+        "path_cost_minutes_stats": describe(trip_minutes),
+        "objective_value_stats": describe(objective_values),
         "execution_time_stats": describe(times),
         "iterations_stats": describe(iteration_counts),
         "best_run": best_run,
@@ -272,6 +332,12 @@ def save_phase_ii_summary(
         "best_cost_std",
         "best_cost_min",
         "best_cost_max",
+        "path_cost_minutes_mean",
+        "path_cost_minutes_median",
+        "path_cost_minutes_std",
+        "path_cost_minutes_min",
+        "path_cost_minutes_max",
+        "objective_value_mean",
         "iterations_mean",
         "execution_time",
         "execution_time_mean",
@@ -306,6 +372,8 @@ def save_phase_ii_summary(
         cost_stats = summary.get("best_cost_stats", {})
         time_stats = summary.get("execution_time_stats", {})
         iteration_stats = summary.get("iterations_stats", {})
+        trip_stats = summary.get("path_cost_minutes_stats", {})
+        objective_stats = summary.get("objective_value_stats", {})
 
         rows.append({
             "algorithm": summary.get("algorithm"),
@@ -324,6 +392,12 @@ def save_phase_ii_summary(
             "best_cost_std": cost_stats.get("std"),
             "best_cost_min": cost_stats.get("min"),
             "best_cost_max": cost_stats.get("max"),
+            "path_cost_minutes_mean": trip_stats.get("mean"),
+            "path_cost_minutes_median": trip_stats.get("median"),
+            "path_cost_minutes_std": trip_stats.get("std"),
+            "path_cost_minutes_min": trip_stats.get("min"),
+            "path_cost_minutes_max": trip_stats.get("max"),
+            "objective_value_mean": objective_stats.get("mean"),
             "iterations_mean": iteration_stats.get("mean"),
             "execution_time_mean": time_stats.get("mean"),
             "execution_time_std": time_stats.get("std"),
@@ -339,6 +413,7 @@ def save_phase_ii_summary(
         writer.writerows(rows)
 
     return output_path
+
 
 def print_metrics_comparison(results):
     """Print a Phase I comparison using the shared metrics normalizer."""
@@ -360,10 +435,12 @@ def print_metrics_comparison(results):
         f"{headers[4]:<12}{headers[5]:<12}"
         f"{headers[6]:<16}{headers[7]:<15}"
     )
+
     print("-" * 115)
 
     for item in metrics:
         execution_time = item.get("execution_time")
+
         time_text = (
             f"{execution_time:.6f}s"
             if isinstance(execution_time, (int, float))
@@ -382,4 +459,5 @@ def print_metrics_comparison(results):
         )
 
     print("=" * 115)
+
     return metrics

@@ -12,11 +12,11 @@
   "successful_runs": 10,
   "success_rate": 100.0,
   "best_minutes": 125.0,
-  "average_minutes": 125.2,
-  "worst_minutes": 126.0,
-  "std_minutes": 0.4,
+  "average_minutes": 125.5,
+  "worst_minutes": 130.0,
+  "std_minutes": 1.5,
   "known_optimum_minutes": 125.0,
-  "runs_reaching_optimum": 8,
-  "average_execution_time": 0.18920922999986942,
-  "average_evaluations": 75.2
+  "runs_reaching_optimum": 9,
+  "average_execution_time": 0.11083319999888772,
+  "average_evaluations": 74
 }

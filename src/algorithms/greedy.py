@@ -86,7 +86,7 @@ def build_result(goal, parent, generated, expanded, max_frontier, elapsed):
         "path": path,
         "actions": actions,
         "path_cost": total_cost,
-        "estimated_trip_time_minutes": total_cost * 15,
+        "estimated_trip_time_minutes": total_cost,
         "nodes_generated": generated,
         "nodes_expanded": expanded,
         "max_frontier_size": max_frontier,
@@ -121,7 +121,7 @@ def print_result(result):
                 action = result["actions"][i - 1]
                 print(action[0], action[1], "->", state)
 
-        print("Path cost:", result["path_cost"], "units")
+        print("Path cost:", result["path_cost"], "minutes")
         print("Trip time:", result["estimated_trip_time_minutes"], "minutes")
 
     print("Nodes generated:", result["nodes_generated"])

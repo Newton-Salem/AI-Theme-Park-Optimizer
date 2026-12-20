@@ -1,0 +1,8 @@
+﻿algorithm,heuristic,category,status,total_runs,successful_runs,success_rate,path_cost,estimated_trip_time_minutes,nodes_generated,nodes_expanded,max_frontier_size,best_cost_mean,best_cost_median,best_cost_std,best_cost_min,best_cost_max,path_cost_minutes_mean,path_cost_minutes_median,path_cost_minutes_std,path_cost_minutes_min,path_cost_minutes_max,objective_value_mean,iterations_mean,execution_time,execution_time_mean,execution_time_std
+GREEDY,H1,GRAPH_SEARCH,SUCCESS,1,1,1.0,127,127,95,25,70,,,,,,,,,,,,,0.0006505999990622513,,
+GREEDY,H2,GRAPH_SEARCH,SUCCESS,1,1,1.0,137,137,2258,1080,1178,,,,,,,,,,,,,0.022968600002059247,,
+A*,H1,GRAPH_SEARCH,SUCCESS,1,1,1.0,125,125,6603,4123,2493,,,,,,,,,,,,,0.04917159999604337,,
+A*,H2,GRAPH_SEARCH,SUCCESS,1,1,1.0,125,125,289,83,206,,,,,,,,,,,,,0.0015439999988302588,,
+HILL CLIMBING,,LOCAL_SEARCH,SUCCESS,10,10,1.0,,,,,,125.4,125.0,0.4898979485566356,125,126,125.4,125.0,0.4898979485566356,125,126,125.4,1.7,,0.0003755000012461096,0.00024975192943502427
+SIMULATED ANNEALING,,LOCAL_SEARCH,SUCCESS,10,10,1.0,,,,,,125.1,125.0,0.3,125,126,125.1,125.0,0.3,125,126,125.1,180,,0.0056856399991374925,0.0011353530428897844
+GENETIC ALGORITHM,,LOCAL_SEARCH,SUCCESS,10,10,1.0,,,,,,125.5,125.0,1.5,125,130,125.5,125.0,1.5,125,130,125.5,200,,0.11083319999888772,0.002952256252105106

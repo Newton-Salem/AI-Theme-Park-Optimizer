@@ -127,7 +127,7 @@ def _build_result(
         "path": path,
         "actions": actions,
         "path_cost": cost,
-        "estimated_trip_time_minutes": cost * 15,
+        "estimated_trip_time_minutes": cost,
         "nodes_generated": generated,
         "nodes_expanded": expanded,
         "max_frontier_size": max_frontier,

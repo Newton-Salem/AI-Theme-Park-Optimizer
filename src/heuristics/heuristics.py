@@ -1,15 +1,15 @@
 """
 Two heuristics for the Theme Park Trip Optimizer (Phase II, Person 1).
 
-State  : s = (location, visited_mask, time_units)
-Cost   : every action cost is in 15-minute units, exactly like g(n) in UCS / A*.
+State  : s = (location, visited_mask, elapsed_minutes)
+Cost   : every action cost is in exact minutes, exactly like g(n) in UCS / A*.
 Goal   : location == "Exit" and visited_mask == FULL_VISITED_MASK.
 
 Notation used in the proofs below
 ---------------------------------
 U(s)     set of required attractions NOT yet visited in s
-S(U)     sum of VISIT costs (in units) of the attractions in U
-d(x, y)  cheapest MOVE cost (in units) from x to y   (distances.unit_distance)
+S(U)     sum of VISIT costs (in minutes) of the attractions in U
+d(x, y)  cheapest MOVE cost (in minutes) from x to y   (distances.minute_distance)
 c(s,s')  cost of the transition (s -> s')
 
 Both heuristics ignore elapsed time on purpose: the time limit only REMOVES
@@ -18,12 +18,12 @@ a lower bound. (See docs/heuristics.md for the complete write-up.)
 """
 from src.environment.environment import (
     REQUIRED_ATTRACTIONS,
-    get_service_units,
+    get_service_minutes,
 )
-from src.environment.distances import unit_distance
+from src.environment.distances import minute_distance
 
-# VISIT cost (units) of every required attraction, computed once.
-SERVICE_UNITS = {name: get_service_units(name) for name in REQUIRED_ATTRACTIONS}
+# VISIT cost (minutes) of every required attraction, computed once.
+SERVICE_MINUTES = {name: get_service_minutes(name) for name in REQUIRED_ATTRACTIONS}
 
 
 def unvisited_attractions(visited_mask):
@@ -43,7 +43,7 @@ def h1_service_lower_bound(state):
 
     Why it is reasonable : every unvisited attraction MUST receive its own VISIT
                            action before the goal, and that action costs exactly
-                           SERVICE_UNITS[a]. h1 counts only that unavoidable work.
+                           SERVICE_MINUTES[a]. h1 counts only that unavoidable work.
     Admissible           : YES. Any path to the goal contains one VISIT action per
                            unvisited attraction, so h*(s) >= S(U). It never counts
                            walking, so it cannot over-estimate.
@@ -55,7 +55,7 @@ def h1_service_lower_bound(state):
                            state that is next to the Exit from one that is far away.
     """
     _, visited_mask, _ = state
-    return sum(SERVICE_UNITS[a] for a in unvisited_attractions(visited_mask))
+    return sum(SERVICE_MINUTES[a] for a in unvisited_attractions(visited_mask))
 
 
 # ---------------------------------------------------------------------------
@@ -93,13 +93,13 @@ def h2_service_plus_farthest_detour(state):
     """
     location, visited_mask, _ = state
     remaining = unvisited_attractions(visited_mask)
-    service = sum(SERVICE_UNITS[a] for a in remaining)
+    service = sum(SERVICE_MINUTES[a] for a in remaining)
 
     if not remaining:
-        return unit_distance(location, "Exit")
+        return minute_distance(location, "Exit")
 
     farthest = max(
-        unit_distance(location, a) + unit_distance(a, "Exit") for a in remaining
+        minute_distance(location, a) + minute_distance(a, "Exit") for a in remaining
     )
     return service + farthest
 

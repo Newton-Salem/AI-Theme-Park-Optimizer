@@ -6,7 +6,6 @@ import statistics
 import time
 from pathlib import Path
 
-from src.environment.environment import TIME_UNIT_MINUTES
 from src.algorithms.local_search_common import (
     evaluate_candidate,
     decode_candidate,
@@ -29,6 +28,7 @@ DEFAULT_SEEDS = tuple(range(1, 11))
 
 def validate_config(config):
     """Validate GA configuration."""
+
     if config["population_size"] < 2:
         raise ValueError("Population size must be at least 2.")
 
@@ -176,6 +176,7 @@ def genetic_algorithm(seed=None, config=None):
     elapsed = time.perf_counter() - started
 
     decoded = decode_candidate(best_solution)
+    evaluation = evaluate_candidate(tuple(best_solution))
 
     # Number of unique candidates evaluated during this run.
     evaluations = len(fitness_cache)
@@ -186,12 +187,20 @@ def genetic_algorithm(seed=None, config=None):
         "solution": list(best_solution),
         "path": decoded["states"],
         "actions": decoded["actions"],
-        "path_cost": decoded["units"],
-        "path_cost_minutes": decoded["units"] * TIME_UNIT_MINUTES,
-        "objective_value": decoded["objective"],
+
+        # Exact-minute trip cost.
+        "path_cost": decoded["minutes"],
+
+        # Exact actual trip duration in minutes.
+        "path_cost_minutes": decoded["minutes"],
+
+        # Shared objective function.
+        "objective_value": evaluation.objective,
+
         "generated": None,
         "expanded": None,
         "frontier": None,
+
         "iterations": settings["generations"],
         "evaluations": evaluations,
         "execution_time_seconds": elapsed,
@@ -223,7 +232,8 @@ def summarize_runs(results):
         "total_runs": len(results),
         "successful_runs": len(successful),
         "success_rate": (
-            len(successful) / len(results) * 100 if results else 0
+            len(successful) / len(results) * 100
+            if results else 0
         ),
         "best_minutes": min(values) if values else None,
         "average_minutes": statistics.mean(values) if values else None,
@@ -299,8 +309,9 @@ def print_result(result):
     print("Seed:", result["seed"])
     print("Success:", result["success"])
     print("Solution:", result["solution"])
-    print("Path cost:", result["path_cost"], "units")
-    print("Trip time:", result["objective_value"], "minutes")
+    print("Path cost:", result["path_cost"], "minutes")
+    print("Trip time:", result["path_cost_minutes"], "minutes")
+    print("Objective value:", result["objective_value"])
     print("Generations:", result["iterations"])
     print("Unique fitness evaluations:", result["evaluations"])
     print(

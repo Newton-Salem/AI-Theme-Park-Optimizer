@@ -1,16 +1,10 @@
-import math
-
-
 # ---------------------------------------------------------------------------
 # Basic settings
 # ---------------------------------------------------------------------------
-# CHANGED IN PHASE II (see docs/changes_since_phase1.md, change C1):
-# the budget is now written as 210 minutes directly. Phase I wrote 220 and
-# relied on integer division (220 // 15 == 14) to get 14 units. The behaviour
-# is identical (14 units = 210 minutes) but the constant now says what it means.
-TIME_UNIT_MINUTES = 15
+# Unified Exact-Minutes model. Legacy names remain as compatibility aliases.
+TIME_UNIT_MINUTES = 1
 TIME_LIMIT_MINUTES = 210
-TIME_LIMIT_UNITS = TIME_LIMIT_MINUTES // TIME_UNIT_MINUTES  # 14
+TIME_LIMIT_UNITS = TIME_LIMIT_MINUTES
 
 LOCATIONS = [
     "Entrance",
@@ -89,20 +83,22 @@ for start, end, travel_time in PARK_EDGES:
     PARK_GRAPH[end][start] = travel_time
 
 
-# Initial state: (current_location, visited_mask, time_units)
+# Initial state: (current_location, visited_mask, elapsed_minutes)
 INITIAL_STATE = ("Entrance", 0, 0)
 
 
 def minutes_to_units(minutes):
-    """Round an action duration UP to whole 15-minute units (Phase I policy)."""
-    return math.ceil(minutes / TIME_UNIT_MINUTES)
-
+    """Compatibility helper returning exact whole minutes without rounding."""
+    value = float(minutes)
+    if value < 0 or not value.is_integer():
+        raise ValueError("Action duration must be a non-negative whole number of minutes")
+    return int(value)
 
 def is_valid_state(state):
     if not isinstance(state, tuple) or len(state) != 3:
         return False
 
-    location, visited_mask, time_units = state
+    location, visited_mask, elapsed_minutes = state
 
     if location not in LOCATIONS:
         return False
@@ -110,13 +106,13 @@ def is_valid_state(state):
     if type(visited_mask) is not int:
         return False
 
-    if type(time_units) is not int:
+    if type(elapsed_minutes) is not int:
         return False
 
     if not 0 <= visited_mask <= FULL_VISITED_MASK:
         return False
 
-    if not 0 <= time_units <= TIME_LIMIT_UNITS:
+    if not 0 <= elapsed_minutes <= TIME_LIMIT_MINUTES:
         return False
 
     return True
@@ -126,12 +122,12 @@ def is_goal(state):
     if not is_valid_state(state):
         return False
 
-    location, visited_mask, time_units = state
+    location, visited_mask, elapsed_minutes = state
 
     return (
         location == "Exit"
         and visited_mask == FULL_VISITED_MASK
-        and time_units <= TIME_LIMIT_UNITS
+        and elapsed_minutes <= TIME_LIMIT_MINUTES
     )
 
 
@@ -144,7 +140,7 @@ def get_successors(state):
     if is_goal(state):
         return successors
 
-    location, visited_mask, time_units = state
+    location, visited_mask, elapsed_minutes = state
 
     # Visit the current attraction if it has not been visited
     if location in REQUIRED_ATTRACTIONS:
@@ -157,9 +153,9 @@ def get_successors(state):
             )
 
             step_cost = minutes_to_units(service_time)
-            new_time = time_units + step_cost
+            new_time = elapsed_minutes + step_cost
 
-            if new_time <= TIME_LIMIT_UNITS:
+            if new_time <= TIME_LIMIT_MINUTES:
                 new_mask = visited_mask | attraction_bit
 
                 new_state = (
@@ -177,9 +173,9 @@ def get_successors(state):
     # Move to connected locations
     for neighbor, travel_time in PARK_GRAPH[location].items():
         step_cost = minutes_to_units(travel_time)
-        new_time = time_units + step_cost
+        new_time = elapsed_minutes + step_cost
 
-        if new_time <= TIME_LIMIT_UNITS:
+        if new_time <= TIME_LIMIT_MINUTES:
             new_state = (
                 neighbor,
                 visited_mask,
@@ -196,7 +192,7 @@ def get_successors(state):
 
 
 def get_state_time_minutes(state):
-    return state[2] * TIME_UNIT_MINUTES
+    return state[2]
 
 
 def get_attraction_name(bit_position):
@@ -218,7 +214,7 @@ def get_service_minutes(attraction):
 
 
 def get_service_units(attraction):
-    """Discretised cost (15-minute units) of the VISIT action of an attraction."""
+    """Exact-minute cost of the VISIT action of an attraction."""
     return minutes_to_units(get_service_minutes(attraction))
 
 
@@ -228,5 +224,5 @@ def get_move_minutes(from_location, to_location):
 
 
 def get_move_units(from_location, to_location):
-    """Discretised cost (15-minute units) of the MOVE action over one edge."""
+    """Exact-minute cost of the MOVE action over one edge."""
     return minutes_to_units(PARK_GRAPH[from_location][to_location])
